@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default background (White) -->
+    <color name="ic_launcher_bg">#FFFFFF</color>
+    <!-- One neutral foreground remains visible even when the in-app theme differs from uiMode. -->
+    <color name="ic_launcher_fg">#757575</color>
+</resources>

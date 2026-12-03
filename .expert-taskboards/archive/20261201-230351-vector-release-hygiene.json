@@ -1,0 +1,67 @@
+{
+  "tasks": {
+    "T1": {
+      "id": "T1",
+      "title": "可选隐藏本地构建主机名",
+      "owner": "",
+      "dep": [],
+      "desc": "建议专家：backend-engineer。只改 root build.gradle.kts；增加 Gradle property vector.includeLocalBuildHost，默认 true 保持既有输出，false 时仅本地 dirty 构建的 VERSION_HASH 从 <sha>+<hostname> 改为 <sha>+local；不得改变 CI stamp、clean local stamp、+ 的 modified 判定、版本号、运行时注入行为、签名/数据路径。验收：缺省与显式 true 输出与现状一致；false 仅在 local dirty 情形抑制 hostname 且保留 commit 与 +；CI repository/commit stamp 和 clean local stamp 在 true/false 下一致；配置缓存输入能感知该 Gradle property。不得增加/声称任何检测规避能力。",
+      "status": "rejected",
+      "created": 1796134975130,
+      "updated": 1796135982890,
+      "summary": "",
+      "fail": "",
+      "scope": [
+        "build.gradle.kts"
+      ]
+    },
+    "T2": {
+      "id": "T2",
+      "title": "审计构建标记引用与契约稳定性",
+      "owner": "",
+      "dep": [
+        "T1"
+      ],
+      "desc": "建议专家：高级开发者。只读审计 T1 变更涉及的 versionHash/BuildStamp/module.prop/管理器状态与日志引用，禁止改业务文件；改前列出全部引用位置并精确匹配，改后机械校验 CI stamp、clean local stamp、dirty local stamp 三种形状、路径/术语一致性，再人工复读受影响段落。验收：引用清单完整；Constants.setBinder、AIDL/Binder/JNI 入口与 ObfuscationManager/readDex、LICENSE/版权/审计日志零改动；无全局改名、无规避检测内容；输出逐项证据与未决风险。",
+      "status": "rejected",
+      "created": 1796135215365,
+      "updated": 1796135938873,
+      "summary": "",
+      "fail": "",
+      "scope": [
+        "build.gradle.kts",
+        "manager",
+        "zygisk",
+        "module",
+        "docs"
+      ]
+    },
+    "T3": {
+      "id": "T3",
+      "title": "发行构建卫生验证与回退说明",
+      "owner": "",
+      "dep": [
+        "T1",
+        "T2"
+      ],
+      "desc": "建议专家：qa-test-engineer。只读制定并执行（用户批准后）最小验证，不接触设备、不装依赖；确认缺省/true/false 属性矩阵的 versionHash 结果，检查 zip/module.prop 与 manager/daemon 的字符串消费保持契约，记录 JDK/SDK/submodule 前置阻塞。不得声称构建绿或真机功能绿；环境不具备时明确阻塞与等价静态验证。验收：每个可判定断言有命令/输出证据；回退为移除新增 property 分支并恢复旧 hash 输出；范围外列明不改包名/品牌、不改 ART/LSPlant、不做反作弊/完整性/安全检测规避、不删审计日志或许可证版权。",
+      "status": "rejected",
+      "created": 1796135297905,
+      "updated": 1796135897070,
+      "summary": "",
+      "fail": "",
+      "scope": [
+        "build.gradle.kts",
+        ".github",
+        "manager",
+        "zygisk",
+        "daemon",
+        "docs"
+      ]
+    }
+  },
+  "seq": 3,
+  "revision": 6,
+  "event_seq": 6,
+  "event_state_hash": "5ac154066ceec885a3e285bf2d39037e90ab15e1f5d94f77b6a61e498bc1e422"
+}

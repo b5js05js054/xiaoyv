@@ -1,0 +1,1172 @@
+{
+  "build.gradle.kts": {
+    "org": 2,
+    "Vector": 2,
+    "VECTOR": 5
+  },
+  "daemon/build.gradle.kts": {
+    "org": 3
+  },
+  "daemon/proguard-rules.pro": {
+    "org": 6,
+    "Vector": 1
+  },
+  "daemon/src/main/jni/CMakeLists.txt": {
+    "VECTOR": 1
+  },
+  "daemon/src/main/jni/dex2oat.cpp": {
+    "org": 3
+  },
+  "daemon/src/main/jni/logcat.cpp": {
+    "org": 1,
+    "Vector": 6
+  },
+  "daemon/src/main/jni/logging.h": {
+    "Vector": 1
+  },
+  "daemon/src/main/jni/obfuscation.cpp": {
+    "org": 5
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/Cli.kt": {
+    "org": 2,
+    "Vector": 21,
+    "vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/VectorDaemon.kt": {
+    "org": 11,
+    "Vector": 7,
+    "vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/VectorService.kt": {
+    "org": 12,
+    "Vector": 7,
+    "VECTOR": 1,
+    "lspd": 6
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/data/ConfigCache.kt": {
+    "org": 12,
+    "Vector": 3,
+    "lspd": 3
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/data/DaemonState.kt": {
+    "org": 3
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/data/Database.kt": {
+    "org": 2,
+    "Vector": 3,
+    "lspd": 2,
+    "lsp_": 6
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/data/FileSystem.kt": {
+    "org": 4,
+    "Vector": 2,
+    "vector": 2,
+    "lspd": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/data/ModuleDatabase.kt": {
+    "org": 3,
+    "Vector": 1,
+    "lspd": 9
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/data/PreferenceStore.kt": {
+    "org": 1,
+    "Vector": 1,
+    "lspd": 5
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/env/CliSocketServer.kt": {
+    "org": 4,
+    "Vector": 7
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/env/Dex2OatServer.kt": {
+    "org": 3,
+    "Vector": 3,
+    "vector": 2
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/env/LogcatMonitor.kt": {
+    "org": 3,
+    "Vector": 4
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/ipc/CliHandler.kt": {
+    "org": 8,
+    "lspd": 2
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/ipc/FrameworkService.kt": {
+    "org": 10,
+    "Vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/ipc/InjectedModuleService.kt": {
+    "org": 7,
+    "Vector": 2
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/ipc/ManagerService.kt": {
+    "org": 20,
+    "Vector": 3,
+    "vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/ipc/ModuleAppService.kt": {
+    "org": 13,
+    "Vector": 1,
+    "vector": 3
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/ipc/SystemServerService.kt": {
+    "org": 4,
+    "Vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/system/NotificationManager.kt": {
+    "org": 5,
+    "Vector": 1,
+    "vector": 5
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/system/ProcessFreezer.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/system/SystemBinders.kt": {
+    "org": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/system/SystemExtensions.kt": {
+    "org": 2,
+    "Vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/utils/FakeContext.kt": {
+    "org": 3
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/utils/InstallerVerifier.kt": {
+    "org": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/utils/ObfuscationManager.kt": {
+    "org": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/utils/PackageOptimizer.kt": {
+    "org": 2,
+    "Vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/utils/RootImplementation.kt": {
+    "org": 3,
+    "Vector": 1
+  },
+  "daemon/src/main/kotlin/org/matrix/vector/daemon/utils/Workarounds.kt": {
+    "org": 2,
+    "Vector": 1
+  },
+  "dex2oat/build.gradle.kts": {
+    "org": 1
+  },
+  "dex2oat/src/main/cpp/CMakeLists.txt": {
+    "VECTOR": 1
+  },
+  "dex2oat/src/main/cpp/include/logging.h": {
+    "Vector": 1
+  },
+  "hiddenapi/stubs/src/main/java/android/app/IUidObserver.java": {
+    "Vector": 1
+  },
+  "legacy/build.gradle.kts": {
+    "org": 1
+  },
+  "legacy/consumer-rules.pro": {
+    "org": 1
+  },
+  "legacy/src/main/java/android/content/res/XResources.java": {
+    "org": 1
+  },
+  "legacy/src/main/java/de/robv/android/xposed/XSharedPreferences.java": {
+    "org": 4,
+    "Vector": 6
+  },
+  "legacy/src/main/java/de/robv/android/xposed/XposedBridge.java": {
+    "org": 7,
+    "Vector": 12
+  },
+  "legacy/src/main/java/de/robv/android/xposed/XposedHelpers.java": {
+    "org": 1
+  },
+  "legacy/src/main/java/de/robv/android/xposed/XposedInit.java": {
+    "org": 8,
+    "Vector": 10
+  },
+  "legacy/src/main/java/de/robv/android/xposed/callbacks/XCallback.java": {
+    "org": 1,
+    "Vector": 2
+  },
+  "legacy/src/main/java/org/matrix/vector/Startup.java": {
+    "org": 6,
+    "Vector": 7
+  },
+  "legacy/src/main/java/org/matrix/vector/legacy/LegacyDelegateImpl.java": {
+    "org": 8,
+    "Vector": 8
+  },
+  "manager-ui/build.gradle.kts": {
+    "org": 1,
+    "Vector": 1,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ActionDrawer.kt": {
+    "org": 1,
+    "Vector": 3,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ApiBadge.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/AppIcon.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/Clipboard.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ColorWheel.kt": {
+    "org": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ContextClick.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/DialogLocalizer.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/IconCluster.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ModuleRow.kt": {
+    "org": 1,
+    "Vector": 3
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/PackageRow.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/PanelHeader.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/RepoStats.kt": {
+    "org": 2,
+    "Vector": 3,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ScrollingLabel.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/SearchField.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/SheetParts.kt": {
+    "org": 1,
+    "Vector": 4,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/Snackbar.kt": {
+    "org": 1,
+    "Vector": 2,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/StatusHeader.kt": {
+    "org": 4,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/TabbedListPanel.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/UpdatableVersion.kt": {
+    "org": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ambience/Ambience.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ambience/AmbienceSettings.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ambience/AmbientHeader.kt": {
+    "org": 1,
+    "Vector": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ambience/AmbientSurface.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ambience/CircuitRenderer.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ambience/MatrixRenderer.kt": {
+    "org": 1,
+    "VECTOR": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ambience/MazeRenderer.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/ambience/SnowRenderer.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/appearance/AppearanceSettings.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/appearance/AppearanceSheet.kt": {
+    "org": 10
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/locale/AppLocale.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/locale/LanguageSheet.kt": {
+    "org": 3
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/locale/LocaleController.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/locale/Translators.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/LogContent.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/LogFacetCounter.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/LogModel.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/LogRows.kt": {
+    "org": 3
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/LogSource.kt": {
+    "org": 1,
+    "Vector": 6
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/LogTraceScreen.kt": {
+    "org": 3
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/LogsScreen.kt": {
+    "org": 10,
+    "Vector": 4,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/LogsViewModel.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/StackTrace.kt": {
+    "org": 3
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/StackTraceModel.kt": {
+    "org": 3
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/logs/WriterLabeler.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/module/ModuleDetection.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/navigation/FloatingNavSettings.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/navigation/FloatingPanelNav.kt": {
+    "org": 2,
+    "Vector": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/navigation/NavPanelStore.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/navigation/NavPanels.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/navigation/Navigator.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/navigation/PanelBar.kt": {
+    "org": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/navigation/TopLevelDestination.kt": {
+    "org": 1,
+    "Vector": 3,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/net/DohSettingSection.kt": {
+    "org": 5,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/net/HttpClientFactory.kt": {
+    "org": 1,
+    "Vector": 3
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/net/VectorDns.kt": {
+    "org": 1,
+    "Vector": 3
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/ConfirmInstall.kt": {
+    "org": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/InstallStep.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/ReleaseMarkdown.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/RepoDetailsScreen.kt": {
+    "org": 7,
+    "Vector": 1,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/RepoDetailsViewModel.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/RepoModels.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/RepoScreen.kt": {
+    "org": 8,
+    "Vector": 3,
+    "vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/RepoViewModel.kt": {
+    "org": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/ScopeNames.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/StoreApi.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/StoreDataSource.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/StoreFormat.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/StoreHtml.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/StoreInstallHost.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/StoreNotes.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/store/StoreRepository.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/theme/AmoledScheme.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/theme/SeedScheme.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/theme/ThemeMode.kt": {
+    "org": 1
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/theme/Type.kt": {
+    "org": 1,
+    "Vector": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/update/VariantPicker.kt": {
+    "org": 2
+  },
+  "manager-ui/src/main/kotlin/org/matrix/vector/ui/update/VersionHistory.kt": {
+    "org": 4,
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-ar/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-ar/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-de/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-de/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-es/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-es/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-fa/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-fa/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-fr/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-fr/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-in/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-in/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-it/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-it/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-iw/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-iw/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-ja/strings_language.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-ja/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-ja/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-ko/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-ko/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-pl/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-pl/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-pt-rBR/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-pt-rBR/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-ru/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-ru/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-tr/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-tr/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-uk/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-uk/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-vi/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-vi/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-zh-rCN/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-zh-rCN/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values-zh-rTW/strings_logs.xml": {
+    "Vector": 2
+  },
+  "manager-ui/src/main/res/values-zh-rTW/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values/strings_logs.xml": {
+    "Vector": 1
+  },
+  "manager-ui/src/main/res/values/strings_store.xml": {
+    "Vector": 1
+  },
+  "manager/proguard-rules.pro": {
+    "org": 4
+  },
+  "manager/src/debug/AndroidManifest.xml": {
+    "org": 2,
+    "Vector": 1
+  },
+  "manager/src/debug/kotlin/org/matrix/vector/manager/demo/DemoActivity.kt": {
+    "org": 8,
+    "Vector": 6
+  },
+  "manager/src/debug/kotlin/org/matrix/vector/manager/demo/DemoScenario.kt": {
+    "org": 2
+  },
+  "manager/src/debug/kotlin/org/matrix/vector/manager/demo/FakeManagerService.kt": {
+    "org": 7,
+    "Vector": 3
+  },
+  "manager/src/main/AndroidManifest.xml": {
+    "org": 2,
+    "Vector": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/Constants.kt": {
+    "org": 3,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/Logging.kt": {
+    "org": 2,
+    "Vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/github/CommitArchive.kt": {
+    "org": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/github/FeedLayout.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/github/GitHubModels.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/github/GitHubRepository.kt": {
+    "org": 3,
+    "Vector": 5
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/log/CrashRecorder.kt": {
+    "org": 4,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/log/CrashReport.kt": {
+    "org": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/log/LogArchiveName.kt": {
+    "org": 2,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/log/LogFile.kt": {
+    "org": 8
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/log/LogFormat.kt": {
+    "org": 3,
+    "Vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/model/AppInfo.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/model/BuildStamp.kt": {
+    "org": 1,
+    "Vector": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/model/InstalledModule.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/model/ManagerCopy.kt": {
+    "org": 1,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/model/ModuleDetectionCache.kt": {
+    "org": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/model/PackageVersion.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/model/XposedApi.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/AppRepository.kt": {
+    "org": 7
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/BackupRepository.kt": {
+    "org": 6
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/CanaryLayout.kt": {
+    "org": 5
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/FrameworkInstaller.kt": {
+    "org": 5
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/FrameworkUpdateRepository.kt": {
+    "org": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/LaunchShortcut.kt": {
+    "org": 7,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/ManagerInstaller.kt": {
+    "org": 11,
+    "Vector": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/ModuleInstaller.kt": {
+    "org": 6,
+    "Vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/ModuleRepository.kt": {
+    "org": 5
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/ModuleUpdateQueue.kt": {
+    "org": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/RepoRepository.kt": {
+    "org": 9,
+    "Vector": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/SettingsRepository.kt": {
+    "org": 5,
+    "Vector": 3,
+    "vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/VectorLogSource.kt": {
+    "org": 8,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/VectorStoreInstallHost.kt": {
+    "org": 8,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/di/ServiceLocator.kt": {
+    "org": 23,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ipc/DaemonClient.kt": {
+    "org": 8
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ipc/InstallResult.kt": {
+    "org": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ipc/PackageBroadcasts.kt": {
+    "org": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/MainActivity.kt": {
+    "org": 10,
+    "Vector": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/VectorApp.kt": {
+    "org": 39,
+    "Vector": 9
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/components/Avatar.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/components/CommitTimeline.kt": {
+    "org": 6
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/components/FrameworkState.kt": {
+    "org": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/components/PackageActionMenu.kt": {
+    "org": 20,
+    "Vector": 2,
+    "vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/components/TakePart.kt": {
+    "org": 3,
+    "Vector": 2,
+    "vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/components/TimeText.kt": {
+    "org": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/components/VectorAmbienceSettings.kt": {
+    "org": 4,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/navigation/DeepLink.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/navigation/NavSettings.kt": {
+    "org": 4,
+    "Vector": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/navigation/Route.kt": {
+    "org": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/canary/CanaryScreen.kt": {
+    "org": 10
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/canary/CanaryViewModel.kt": {
+    "org": 9
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/home/CrashTraceScreen.kt": {
+    "org": 12
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/home/HomeAppearanceSheet.kt": {
+    "org": 15,
+    "Vector": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/home/HomeScreen.kt": {
+    "org": 35,
+    "Vector": 6
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/home/HomeViewModel.kt": {
+    "org": 16,
+    "Vector": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/home/SystemStatusScreen.kt": {
+    "org": 16,
+    "Vector": 5,
+    "vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/modules/ModulesScreen.kt": {
+    "org": 29,
+    "Vector": 3,
+    "vector": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/modules/ModulesViewModel.kt": {
+    "org": 17
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/modules/ScopeScreen.kt": {
+    "org": 21,
+    "Vector": 2,
+    "vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/modules/ScopeViewModel.kt": {
+    "org": 12
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/report/TroubleshootScreen.kt": {
+    "org": 10,
+    "Vector": 2,
+    "vector": 1,
+    "lspd": 3
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/splash/SplashScreen.kt": {
+    "org": 4,
+    "Vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/update/FrameworkUpdateScreen.kt": {
+    "org": 25
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/update/FrameworkUpdateViewModel.kt": {
+    "org": 14
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/web/StoreSubresource.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/web/WebScreen.kt": {
+    "org": 2,
+    "Vector": 2
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/screens/web/WebViewContext.kt": {
+    "org": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/theme/AppLocale.kt": {
+    "org": 8,
+    "Vector": 4
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/theme/Theme.kt": {
+    "org": 5,
+    "Vector": 1
+  },
+  "manager/src/main/kotlin/org/matrix/vector/manager/ui/theme/Translators.kt": {
+    "org": 2
+  },
+  "manager/src/main/res/values-ar/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-de/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-es/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-fa/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-fr/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-in/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-it/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-iw/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-ja/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-ko/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-pl/strings.xml": {
+    "Vector": 3
+  },
+  "manager/src/main/res/values-pt-rBR/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-ru/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-tr/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-uk/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-vi/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-zh-rCN/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values-zh-rTW/strings.xml": {
+    "Vector": 1
+  },
+  "manager/src/main/res/values/strings.xml": {
+    "Vector": 3
+  },
+  "manager/src/main/res/values/themes.xml": {
+    "Vector": 1
+  },
+  "native/CMakeLists.txt": {
+    "VECTOR": 2,
+    "vector": 2
+  },
+  "native/include/common/logging.h": {
+    "Vector": 1
+  },
+  "native/include/core/context.h": {
+    "Vector": 2
+  },
+  "native/include/core/native_api.h": {
+    "Vector": 10
+  },
+  "native/include/jni/jni_bridge.h": {
+    "org": 5,
+    "VECTOR": 8
+  },
+  "native/src/jni/hook_bridge.cpp": {
+    "Vector": 1,
+    "VECTOR": 38
+  },
+  "native/src/jni/native_api_bridge.cpp": {
+    "VECTOR": 3
+  },
+  "native/src/jni/resources_hook.cpp": {
+    "VECTOR": 9
+  },
+  "services/daemon-service/build.gradle.kts": {
+    "org": 2
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/HotReloadOutcome.aidl": {
+    "org": 1
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/IFrameworkService.aidl": {
+    "org": 3
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/IHotReloadOutcomeReceiver.aidl": {
+    "org": 2
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/IModuleService.aidl": {
+    "org": 2
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/IProcessChannel.aidl": {
+    "org": 3
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/IRemotePreferenceCallback.aidl": {
+    "org": 1
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/IVectorDaemon.aidl": {
+    "org": 2,
+    "Vector": 1
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/LoadedModule.aidl": {
+    "org": 3
+  },
+  "services/daemon-service/src/main/aidl/org/matrix/vector/ipc/ModuleCode.aidl": {
+    "org": 1
+  },
+  "services/daemon-service/src/main/java/org/matrix/vector/util/Log.java": {
+    "org": 1
+  },
+  "services/daemon-service/src/main/java/org/matrix/vector/util/Utils.java": {
+    "org": 1,
+    "Vector": 2
+  },
+  "services/manager-service/build.gradle.kts": {
+    "org": 1
+  },
+  "services/manager-service/src/main/aidl/org/matrix/vector/ipc/DeviceUser.aidl": {
+    "org": 1
+  },
+  "services/manager-service/src/main/aidl/org/matrix/vector/ipc/IFrameworkInstallReceiver.aidl": {
+    "org": 1
+  },
+  "services/manager-service/src/main/aidl/org/matrix/vector/ipc/IManagerService.aidl": {
+    "org": 5,
+    "Vector": 1,
+    "lsp_": 1
+  },
+  "services/manager-service/src/main/aidl/org/matrix/vector/ipc/ModuleLoadFailure.aidl": {
+    "org": 1
+  },
+  "services/manager-service/src/main/aidl/org/matrix/vector/ipc/ScopeEntry.aidl": {
+    "org": 1
+  },
+  "settings.gradle.kts": {
+    "Vector": 1
+  },
+  "xposed/build.gradle.kts": {
+    "org": 1
+  },
+  "xposed/consumer-rules.pro": {
+    "org": 1,
+    "Vector": 1
+  },
+  "xposed/src/main/java/org/matrix/vector/impl/hooks/InvokerEntry.java": {
+    "org": 1,
+    "Vector": 1
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/VectorContext.kt": {
+    "org": 7,
+    "Vector": 11
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/VectorLifecycleManager.kt": {
+    "org": 2,
+    "Vector": 2
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/VectorRemotePreferences.kt": {
+    "org": 4,
+    "Vector": 3
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/core/VectorDeopter.kt": {
+    "org": 4,
+    "Vector": 6
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/core/VectorInlinedCallers.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/core/VectorModuleManager.kt": {
+    "org": 9,
+    "Vector": 19,
+    "vector": 3
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/core/VectorProcessChannel.kt": {
+    "org": 5,
+    "Vector": 3,
+    "vector": 1
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/core/VectorServiceClient.kt": {
+    "org": 5,
+    "Vector": 3
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/core/VectorStartup.kt": {
+    "org": 6,
+    "Vector": 13
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/di/VectorBootstrap.kt": {
+    "org": 1,
+    "Vector": 2
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hookers/AppAttachHooker.kt": {
+    "org": 2,
+    "Vector": 2
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hookers/CrashDumpHooker.kt": {
+    "org": 2
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hookers/DexTrustHooker.kt": {
+    "org": 2
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hookers/LoadedApkHookers.kt": {
+    "org": 5,
+    "Vector": 6
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hookers/SystemServerHookers.kt": {
+    "org": 5,
+    "Vector": 8
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hooks/BaseInvoker.kt": {
+    "org": 4,
+    "Vector": 16
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hooks/VectorChain.kt": {
+    "org": 2,
+    "Vector": 5
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hooks/VectorHookHandle.kt": {
+    "org": 2,
+    "Vector": 22
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hooks/VectorInvocation.kt": {
+    "org": 2,
+    "Vector": 2
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hooks/VectorLegacyCallback.kt": {
+    "org": 1,
+    "Vector": 1
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/hooks/VectorNativeHooker.kt": {
+    "org": 4,
+    "Vector": 22
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/utils/VectorMetaDataReader.kt": {
+    "org": 1,
+    "Vector": 2
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/utils/VectorModuleClassLoader.kt": {
+    "org": 2,
+    "Vector": 6
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/impl/utils/VectorURLStreamHandler.kt": {
+    "org": 1,
+    "Vector": 6
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/nativebridge/HookBridge.kt": {
+    "org": 1
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/nativebridge/NativeAPI.kt": {
+    "org": 1
+  },
+  "xposed/src/main/kotlin/org/matrix/vector/nativebridge/ResourcesHook.kt": {
+    "org": 1
+  },
+  "zygisk/build.gradle.kts": {
+    "org": 2,
+    "Vector": 3,
+    "vector": 1
+  },
+  "zygisk/proguard-rules.pro": {
+    "org": 2
+  },
+  "zygisk/src/main/cpp/CMakeLists.txt": {
+    "VECTOR": 1
+  },
+  "zygisk/src/main/cpp/include/ipc_bridge.h": {
+    "Vector": 1
+  },
+  "zygisk/src/main/cpp/ipc_bridge.cpp": {
+    "org": 1,
+    "Vector": 1
+  },
+  "zygisk/src/main/cpp/module.cpp": {
+    "org": 1,
+    "Vector": 17,
+    "serial_vector": 1
+  },
+  "zygisk/src/main/kotlin/org/matrix/vector/GrapheneDclHooker.kt": {
+    "org": 2
+  },
+  "zygisk/src/main/kotlin/org/matrix/vector/ParasiticManagerHooker.kt": {
+    "org": 7,
+    "Vector": 5,
+    "vector": 1
+  },
+  "zygisk/src/main/kotlin/org/matrix/vector/ParasiticManagerSystemHooker.kt": {
+    "org": 5,
+    "Vector": 8
+  },
+  "zygisk/src/main/kotlin/org/matrix/vector/core/Main.kt": {
+    "org": 10,
+    "Vector": 5
+  },
+  "zygisk/src/main/kotlin/org/matrix/vector/service/BridgeService.kt": {
+    "org": 3,
+    "Vector": 12
+  },
+  "zygisk/src/main/kotlin/org/matrix/vector/service/ParcelUtils.kt": {
+    "org": 1
+  }
+}

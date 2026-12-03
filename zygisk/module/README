@@ -1,0 +1,21 @@
+xiaoyv module — runtime layout
+
+daemon      : xiaoyvd (log: /data/adb/xiaoyv/log/daemon.log)
+framework   : framework/core.dex injected via zygisk
+service     : binder name serial_xiaoyv
+SELinux     : x_cx_file, x_cx_data
+
+files
+  daemon.apk / daemon   daemon service + companion APK
+  manager.apk           UI manager
+  framework/core.dex    injected ART hooking framework
+  cli                   command-line client
+  zygisk/<abi>.so       zygisk native library
+  bin/dex2oat[32|64] + bin/liboat_hook[32|64].so   dex2oat wrapper + hook (API 29+)
+  sepolicy.rule         SELinux policy additions
+  service.sh / action.sh / uninstall.sh   lifecycle
+  system.prop           property overrides (API < 29)
+
+diagnose
+  Tap 'Action' in Magisk/KernelSU for a live status card,
+  or: su -c "$MODDIR/cli status" / "modules" / "log"

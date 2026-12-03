@@ -1,0 +1,6 @@
+id=xiaoyv
+name=CoreMod
+version=${versionName} (${versionCode}-${versionHash})
+versionCode=${versionCode}
+author=xiaoyv
+description=A Zygisk module providing an ART hooking framework. (Android 8.1 ~ 17)

@@ -1,0 +1,169 @@
+{
+  "tasks": {
+    "T1": {
+      "id": "T1",
+      "title": "发行 applicationId 与源码/历史启动契约解耦",
+      "owner": "高级开发者",
+      "dep": [],
+      "desc": "只规划，未经用户批准禁止实施/approve/claim。建议专家：高级开发者；预计60分钟。用户裁决：品牌精确小写 xiaoyv，正常独立品牌定制；不做隐蔽/检测规避。推荐发行 applicationId=org.matrix.xiaoyv.manager（仅本地fork标识，不表示域名所有权/全局唯一）；较低兼容风险备选为保留原ID只改展示，但不能独立并存且仍受签名约束，非默认。方案：root defaultManagerPackageName 改新ID，另立固定源码/历史契约命名值 org.matrix.vector.manager；manager namespace、package/源目录、BuildConfig/R import不改。Constants和MainActivity仍为旧源码全名；zygisk不得继续由新安装ID拼类名，需同步固定 findClass(Constants)、ActivityInfo查找及ComponentName中的MainActivity三处，setBinder(IBinder):Boolean、传入binder及JNI方法签名不变。manifest MainActivity建议明确旧完整类名；proguard保留旧类规则，只同步解释注释。新包查找、安装/卸载目标、独立进程识别、daemon默认Manager、zygisk BuildConfig及native MANAGER_PACKAGE_NAME参数统一新ID；宿主com.android.shell/UID2000不变。为旧桌面快捷方式与旧启动入口保留 shortcut ID、org.matrix.vector.manager.LAUNCH_MANAGER 与 .NOTIFICATION 契约：将category/action从发行ID派生中拆出，在manager LaunchShortcut/PackageBroadcasts、zygisk system hook/打包action token/重启任务、daemon ManagerService/VectorService同步保留旧值。不引入双包fallback，不更改AIDL/Binder/Xposed/libxposed API、JNI、模块id=zygisk_vector、/data/adb/lspd、host cache路径、签名校验、日志tag、LICENSE/版权/上游URL。settings.gradle.kts rootProject.name=Vector保留内部名，避免联动FRAMEWORK_NAME及模块API返回；显示品牌独立在后续任务处理。证据：root build:222-246；manager build:51-74；Constants:9-14；proguard:1-14；manifest:23-42；zygisk hook:138/250/261/502；system hook:80/101；daemon ConfigCache:95-105、ManagerService:125-126；LaunchShortcut:50-59。\n验收（全部可判真）：1改前列出上述范围全部包身份/源类/启动契约引用，分类后精确修改，改后机械核对并人工复读；2applicationId新值而namespace/Constants/MainActivity及R8保留旧值，所有旧类反射命中均不再拼新包；3安装包/进程参数新值一致，旧category/action/shortcut ID保持且生产消费一致；4git diff无源目录移动、无API/JNI/AIDL/协议/签名/数据路径/宿主/许可证/上游URL改动，AGENTS及既有docs零覆盖；5记录新包与原包仅APK层可并存、私有数据/权限不自动共享，不能直接覆盖升级原包；模块id/框架数据/宿主共用，不能承诺双框架独立并行。Manager与daemon/zygisk需同批产物，混版不保证兼容。回退仅回退本任务精确diff，不卸载旧包、不迁移/删除数据。发现需改协议/数据迁移/签名策略即停下重新批准。当前不构建、不安装环境/子模块、不接设备。",
+      "status": "done",
+      "created": 1796137578453,
+      "updated": 1796141400119,
+      "summary": "用户已明确批准当前xiaoyv方案；实际执行高级开发者/subagent:116af193-361b-4574-b467-d88831b3101e。11个scope内文件38+/17-；Lead全diff复读、11项静态断言及diff --check PASS，R8/AIDL/JNI桥/LICENSE指纹保持。包身份与旧类/入口分离完成，交后续独立QA；构建及真机NOT RUN，不代表可发布。",
+      "fail": "",
+      "scope": [
+        "build.gradle.kts",
+        "manager/build.gradle.kts",
+        "manager/proguard-rules.pro",
+        "manager/src/main/AndroidManifest.xml",
+        "manager/src/main/kotlin/org/matrix/vector/manager/Constants.kt",
+        "manager/src/main/kotlin/org/matrix/vector/manager/ipc/PackageBroadcasts.kt",
+        "manager/src/main/kotlin/org/matrix/vector/manager/data/repository/LaunchShortcut.kt",
+        "zygisk/build.gradle.kts",
+        "zygisk/src/main/kotlin/org/matrix/vector/ParasiticManagerHooker.kt",
+        "zygisk/src/main/kotlin/org/matrix/vector/ParasiticManagerSystemHooker.kt",
+        "daemon/build.gradle.kts",
+        "daemon/src/main/kotlin/org/matrix/vector/daemon/VectorService.kt",
+        "daemon/src/main/kotlin/org/matrix/vector/daemon/ipc/ManagerService.kt"
+      ],
+      "checkpoints": [
+        {
+          "time": "2026-12-01 23:30:47",
+          "note": "调查已收敛，无阻塞。已枚举身份/源码类/历史入口3类：13个scope文件63处关键词行（包含注释、package/import；另核对8个范围外消费者只读，不修改），根因是发行ID同时用于namespace/反射类/category/action。方案仅3模块固定源包与历史契约/发行ID分线；action.sh保持模板，打包token给历史值而native宏仍新ID。改前只读短测RED：6个目标缺失断言失败、2个现有不变项通过；其中第8条因跨行regex误判已定位，改前先修正测试再复跑。实施将仅改scope内13文件，无新文件。实际执行者=高级开发者/subagent:116af193-361b-4574-b467-d88831b3101e；Gradle/构建/真机NOT RUN。"
+        },
+        {
+          "time": "2026-12-02 00:08:02",
+          "note": "实现检查点：仅修改scope内11文件（38 insertions/17 deletions），未碰其他任务文件。发行ID org.matrix.xiaoyv.manager；Manager namespace/源码类固定 org.matrix.vector.manager；zygisk反射Constants/MainActivity固定旧FQCN；MANAGER_PACKAGE_NAME/native与daemon默认身份仍取发行ID。历史.LAUNCH_MANAGER和.NOTIFICATION显式分离为root契约值，在Manager/daemon/zygisk BuildConfig接线；shortcut ID与manifest category原值保留，action.sh模板不改、打包token注入稳定源码包。同步更新PackageBroadcasts注释。静态短测前RED六项，改后GREEN 10/10；git diff --check PASS；diff人工复读无范围外/协议/JNI/AIDL/Binder/API签名或数据路径修改。Gradle/构建/真机均NOT RUN；Java17/SDK环境空/9个子模块未初始化按授权不处理。新包不能直接覆盖原包；私有数据/权限不共享，模块/daemon/宿主共用，不承诺双框架并行，需Manager/daemon/zygisk同批。实际执行者=高级开发者/subagent:116af193-361b-4574-b467-d88831b3101e；留待Lead验收，不done。"
+        }
+      ],
+      "nudges": 0
+    },
+    "T2": {
+      "id": "T2",
+      "title": "接入 xiaoyv 展示名与 x/y adaptive 图标",
+      "owner": "UI 设计师",
+      "dep": [
+        "T1"
+      ],
+      "desc": "只规划，待批准；建议专家：UI 设计师（Gradle/通知代码建议高级开发者协作），预计60分钟；依赖T1完成，避免共同改zygisk/daemon build。将发行展示名统一精确小写xiaoyv：manager values/strings.xml的非翻译app_name、zygisk/module/module.prop仅name值、zygisk/build.gradle.kts仅对外zip文件名前缀；不改module id/author/updateJson、README来源、内部Vector任务组/类/资源名/日志tag/仓库URL。rootProject.name及现有FRAMEWORK_NAME保持Vector，以保留getFrameworkName既有API返回；daemon build新增独立显示品牌常量xiaoyv，只让NotificationManager三处android.substName消费显示值，不更改ModuleAppService API。资源只精确修改Manager与daemon的显示品牌文案（app_name及明确面向当前fork的提示；翻译里的上游贡献/链接/源码来源语义仍指Vector，不全局替换；先列key清单）；daemon status_channel_name、vector_running_notification_title及各现有locale对应值改显示xiaoyv，资源key不重命名。\n图标方向：原创简洁x/y单色几何、充足留白、安全区与浅深色反差，不伪装Android/系统应用。最小复用现有资源名/消费者：替换manager drawable/ic_winged_victory.xml与daemon drawable/ic_statue_monochrome.xml图形，核对manager mipmap-anydpi-v26/ic_launcher.xml前景/monochrome及values/values-night/colors.xml；同源覆盖launcher/roundIcon、SplashScreen直接drawable、LaunchShortcut取mipmap和daemon通知Icon。无需新增logo体系、源目录改名或主题/界面重设计。\n验收：1展示品牌清单内每个入口精确为xiaoyv，无Xiaoyv/XiaoYv等变体，来源/URL未误换；2adaptive XML含background/foreground/monochrome且引用全解析，同一xy轮廓覆盖上述四入口，通知图为透明背景单色；3视觉证据检查圆/方/圆角mask、小尺寸、浅深/主题图标无裁切或不可辨，不将未渲染写成通过；4manifest icon/roundIcon/label绑定完整，现有shortcut稳定ID不变；5源码namespace/API返回/协议/模块id/路径/签名/版权日志均保持；6只改本票限定key/显示字段/图形，不动他人AGENTS或既有docs。若现有通知channel/桌面缓存未刷新作为后续真机风险，不靠卸载清数据解决。回退恢复本票精确品牌/图标diff。",
+      "status": "done",
+      "created": 1796137579537,
+      "updated": 1796180704819,
+      "summary": "实际执行 UI 设计师/subagent:8e778630-260a-4ba0-bf59-2448dc11fe2c。品牌文案、x/y 图形与直接 Gradle ZIP 名称改动已通过 Lead 静态核对及软件视觉复读。CI ZIP 消费端旧前缀另记为待审，构建与真机均未运行。",
+      "fail": "",
+      "scope": [
+        "manager/src/main/res",
+        "daemon/src/main/res",
+        "zygisk/module/module.prop",
+        "zygisk/build.gradle.kts",
+        "daemon/build.gradle.kts",
+        "daemon/src/main/kotlin/org/matrix/vector/daemon/system/NotificationManager.kt"
+      ],
+      "attempt_id": "xiaoyv-visual-recovery-20261202",
+      "nudges": 0,
+      "checkpoints": [
+        {
+          "time": "2026-12-02 10:02:59",
+          "note": "恢复执行者唯一指定UI 设计师/subagent:8e778630-260a-4ba0-bf59-2448dc11fe2c。旧c6bef0a7在宿主失败/inactive后意外重新只读报活，Lead已明确停止旧委派，旧者最终确认零写入并结束。新者已读desc/scope保护11文件身份基线，按原批准范围列keys、精确编辑及PNG模拟，Gradle/真机NOT RUN；不留临时测试源代码。"
+        },
+        {
+          "time": "2026-12-02 10:05:22",
+          "note": "PM只读检查点expert-e5f5808053d44bc1：部分同意，范围和依赖合理无新增用户决策。旧UI故障只称普通执行错误、根因未明，非设计错误。用户批准已记录于身份票summary，本票及后续草案措辞仅历史规划不再构成待批阻塞。本轮交付仅xiaoyv品牌定制源码与静态审查；视觉需实际模拟预览，QA后改动须重审；构建/真机/发布NOT RUN，Java17/项目21/SDK变量空/9子模块前置门禁未满足。保留上游更新、APK私有数据不共享、共享模块/宿主无双框架承诺等风险，后续说明落盘。"
+        },
+        {
+          "time": "2026-12-02 10:12:34",
+          "note": "视觉恢复阶段1：已读11文件38+/17-基线，无新未知改动。manager品牌keys=app_name、issue_sepolicy_summary、crash_where_unknown、status_notification_summary、modules_no_daemon、settings_open_externally_summary、report_root_refused、update_root_multiple、launcher_title/body/install_done/install_failed/install_conflict/install_diverged/note/prompt_title/prompt_body；同步现有locale品牌，language_help及来源/贡献URL保留。daemon=status_channel_name、vector_running_notification_title及ru vector_running_notification_content中的Vector Manager。图形用两块闭合polygon xy连字、保留资源名/消费者，通知白色透明底，准备同源模拟预览。实际执行者8e778630-260a-4ba0-bf59-2448dc11fe2c。"
+        },
+        {
+          "time": "2026-12-02 10:26:37",
+          "note": "视觉恢复阶段2：本票实际70文件，含62 strings XML共391 values、2图形、2 colors、module.prop、2共享build及NotificationManager。专家报告6项前RED均预期缺失，1060项静态断言PASS及diff --check PASS；共享build仅本票允许增量，三处substName接DISPLAY_NAME。Lead只读确认当前合计79文件范围内diff，实际PNG尚待完成不判视觉通过。PIL首跑被用户Roaming Python313遮蔽，bundled python -I证实Pillow12.3.0可用，无安装/永久环境修改。"
+        },
+        {
+          "time": "2026-12-02 11:05:04",
+          "note": "Lead 验收：78 tracked files，62 个 strings XML 的 391 个值逐文件精确匹配。ET/DE/PL 共 10 处屈折只放行具体 locale+key；Manager 与 daemon 上游翻译检查均 0 问题，diff check 通过。4 张软件模拟图已复读，圆/方/圆角、16/24/48 px、主题/反向主题、启动和通知轮廓可辨，未进行 Android 渲染或真机验证。CI 仍查找旧 Vector ZIP 前缀，交独立审计与打包后续处置。"
+        }
+      ],
+      "switched": true
+    },
+    "T3": {
+      "id": "T3",
+      "title": "静态核验身份握手与兼容性，列明运行门禁",
+      "owner": "qa-test-engineer",
+      "dep": [
+        "T1",
+        "T2"
+      ],
+      "desc": "只规划，待批准；建议专家：qa-test-engineer，预计45分钟；依赖T1、T2。只读审计业务源码/产物，证据回写本任务板，不改代码或他人文档。按已读经验003执行：改前全部引用→精确修改→机械校验→人工复读。当前轮验收仅方案与风险；未来本票静态审计通过也不等于构建或真机通过。环境事实由主会话确认：Java17而root要求Java21、ANDROID_HOME/ANDROID_SDK_ROOT空、9个git submodule均前导-；不自行下载/安装/初始化子模块/构建/接设备，不承诺构建绿。\n验收：1给出逐项静态证据：新安装ID一致、旧namespace与Constants/MainActivity全名/R8规则不变、setBinder参数/返回/JNI签名不变、category/action/shortcut ID兼容表、manifest组件、图标资源引用、显示品牌大小写；2diff审计明确API/JNI/AIDL/Binder协议、module id=zygisk_vector、/data/adb/lspd与宿主/UID、签名验证、上游链接/作者/LICENSE、日志tag均未变化；3列出可运行前置条件及真实未执行项目，不使用静态证据代称运行通过；4未来另获环境与设备授权后才执行release/R8产物检查（包名=新、dex保留旧Constants/MainActivity、zip品牌/id/签名一致）、独立安装与宿主启动/反射Binder握手、旧快捷方式刷新、通知图标、API/Binder兼容、已存模块配置/数据无损回归；5未来矩阵含新旧APK并存但仅新ID获当前daemon识别、不同签名不可同包覆盖、新包私有数据不共享、无双框架并行承诺、混版失败/回退路径。无可运行产物或设备授权即明确BLOCKED，不通过发布门禁。\n本票pass仅可表示静态范围已逐条审完且无阻断项，必须在结论显著列出构建/真机NOT RUN与环境阻塞；禁止将实施或发布状态写完成。",
+      "status": "failed",
+      "created": 1796137580321,
+      "updated": 1796182969665,
+      "summary": "",
+      "fail": "独立 QA 已交付，实际执行 qa-test-engineer/subagent:2159e38e-3b2e-4370-a0c0-bf5bb46c2d91，结论部分同意。78 个 tracked 文件、62 个 XML 中 391 项品牌值、六组包身份和历史入口断言通过，受保护路径未变化，图标仅经软件模拟。CI 仍查找旧 ZIP 前缀，为归档和发行阻断。构建、成品、真机和 CI 均未验证，整个发行门禁不通过，原问题保留为已知局限。",
+      "scope": [
+        ".expert-taskboards/vector-xiaoyv-branding.json"
+      ],
+      "kind": "review",
+      "attempt_id": "xiaoyv-independent-qa-20261202",
+      "nudges": 0
+    },
+    "T4": {
+      "id": "T4",
+      "title": "记录独立发行边界、升级限制与验证状态",
+      "owner": "tech-writer",
+      "dep": [
+        "T1",
+        "T2"
+      ],
+      "desc": "只规划，待批准；建议专家：tech-writer，预计30分钟；依赖T3静态审计结论。未来只新建专属说明docs/workflow/tasks/vector-xiaoyv-branding.md，若路径已存在先报告，不覆盖任何AGENTS或他人docs；本轮不写此文档。说明xiaoyv是独立本地fork，原名/源码namespace/上游链接保留不代表遗漏；记录批准方案、精确修改文件、静态结果、环境与未跑门禁、回退边界。推荐包org.matrix.xiaoyv.manager不主张域名所有权或公共唯一性；保留原包只改名图标是兼容风险更低但不能并存的备选。不得虚构fork仓库/下载/更新URL，现有上游updateJson/仓库链接指向Vector，可能把定制版更新回上游，须显著提示，是否自建发行渠道另行批准。\n验收：1文件明确APK可并存而应用私有数据/权限不共享、不是旧包覆盖升级；原app数据不删不迁，新包私有目录由Android分配，保留的是框架/data/adb/lspd和宿主数据；模块id相同不能承诺双框架并行；2明确旧类反射/历史启动category与通知action、签名稳定性、同批Manager/daemon/zygisk与混版风险；3列出图标覆盖四入口与缓存刷新风险；4保留作者/版权/LICENSE/上游来源与真实链接，无全库去Vector承诺；5将已验证静态、NOT RUN构建/真机、BLOCKED环境、需追加授权分栏，不能写实施完成/构建通过；6人工逐句核对引用路径/链接，回退只撤本次精确diff，不卸载清数据、不恢复他人改动。五问：产物齐全；T1→T2→T3→T4；可判真验收齐全；共享build文件串行；源目录重构/迁移/协议/更新渠道/环境与设备操作均范围外。复盘：最慢是包身份与源码契约耦合核查；最痛是只改applicationId会静默断反射/快捷方式；沿用经验003，不新增或覆盖工作流规则。",
+      "status": "done",
+      "created": 1796137580870,
+      "updated": 1796188797583,
+      "summary": "恢复执行者 subagent:74e95195-c7e1-4bef-ac0c-0739474a3ba1 已交付品牌说明和 E:/xp框架/xiaoyv-brand-preview.zip。Lead 复核说明、五个白名单条目、CRC 和原件字节，ZIP 为 208550 字节，SHA-256 19789850b885521006ba057ea13b93564fff567578a2e61c89cc13978a2330fc。78 个 tracked 文件指纹均与审查快照一致。仅预览交付完成，模块 ZIP 未生成，先前记录的 QA 与构建门禁保留。",
+      "fail": "",
+      "scope": [
+        "docs/workflow/tasks/vector-xiaoyv-branding.md"
+      ],
+      "checkpoints": [
+        {
+          "time": "2026-12-02 11:42:50",
+          "note": "独立 QA 结果已返回，文档记录部分同意及未完成的交付门禁，无须等待构建通过。写范围为全新品牌说明及已核空的 E:/xp框架/xiaoyv-brand-preview.zip。ZIP 只收一份品牌说明和四张 PNG 模拟图，禁止源码、补丁、安装、构建说明或 APK，禁止其他工作树修改和设备操作。"
+        }
+      ],
+      "nudges": 0,
+      "attempt_id": "xiaoyv-preview-docs-retry-20261202"
+    },
+    "T5": {
+      "id": "T5",
+      "title": "本地隔离构建 xiaoyv 真机测试模块 ZIP",
+      "owner": "高级开发者",
+      "dep": [
+        "T1",
+        "T2"
+      ],
+      "desc": "用户已要求本地打包供其真机测试。写入限定 E:/xiaoyv-build-20261202；取品牌源树的 HEAD 和全部已审核 tracked 改动快照，固定子模块与所需工具链，沿用标准 :zygisk:zipDebug；与只读 QA 可并行，若 QA 修改包内内容则重建。验收为真实 Gradle 成功与完整模块 ZIP，验证入口、APK 发行 ID、签名一致、模块 ID、四 ABI 产物和文件校验，给文件路径、SHA-256、包版本与日志。仅普通独立发行品牌，保留运行和兼容性，禁止动共享 SDK、全局设置、原工作树内容，不提交、发布、接设备或执行安装。",
+      "status": "failed",
+      "created": 1796181407979,
+      "updated": 1796193236990,
+      "summary": "",
+      "fail": "已取消后台打包委派 expert-5a6d46dea9fb45cd。安装脚本含注入检测规避，停止整模块构建与打包。隔离构建目录与模块 ZIP 输出目录均未创建，Gradle 和真机未运行。",
+      "scope": [
+        "E:/xiaoyv-build-20261202"
+      ],
+      "checkpoints": [
+        {
+          "time": "2026-12-02 11:42:49",
+          "note": "最终对账：取消后确认隔离准备目录已创建，内有工具下载、日志和输入清单。三个准备作业均已退出，未找到仍运行的相关进程。未开始隔离源码克隆和 Gradle 构建，未生成模块 ZIP，未操作设备。本轮此任务已终止。"
+        },
+        {
+          "time": "2026-12-02 14:33:56",
+          "note": "用户澄清真机验收要求为能用 Magisk 刷入并验证完整框架功能。仅验证安装的独立测试包方案已撤下。原安装流程中的注入检测规避仍在，完整模块构建保持终止。"
+        }
+      ],
+      "nudges": 0
+    }
+  },
+  "seq": 5,
+  "revision": 34,
+  "event_seq": 34,
+  "event_state_hash": "72ea38da0174859733922969ac4575223f91295b140a6500447c84f62e6db356"
+}

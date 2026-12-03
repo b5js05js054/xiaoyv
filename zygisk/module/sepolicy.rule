@@ -1,0 +1,18 @@
+allow dex2oat dex2oat_exec file execute_no_trans
+allow dex2oat system_linker_exec file execute_no_trans
+
+allow shell shell dir write
+
+type x_cx_file file_type
+typeattribute x_cx_file mlstrustedobject
+allow {dex2oat installd isolated_app shell} x_cx_file {file dir} *
+
+allow dex2oat {unlabeled tmpfs} file *
+allow zygote dex2oat unix_stream_socket *
+
+type x_cx_data file_type
+typeattribute x_cx_data mlstrustedobject
+allow * x_cx_data {file dir} *
+
+# serial_xiaoyv is not in service_contexts; label is default_android_service
+allow system_server default_android_service service_manager find
